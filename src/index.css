@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+}
+
+@theme {
+  --color-primary: #00AEEF;
+  --color-secondary: #E3164D;
+  --color-accent: #FFFF00;
+  --color-bg-light: #F9F9F9;
+
+  --font-sans: 'Inter', 'Arial', sans-serif;
+
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-scroll: scroll 40s linear infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg-light text-slate-900 font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight text-slate-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary/90 transition-all active:scale-95 shadow-lg hover:shadow-primary/25;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-slate-900 px-6 py-3 rounded-full font-bold hover:bg-accent/90 transition-all active:scale-95 shadow-lg hover:shadow-accent/25;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl rounded-2xl;
+  }
+
+  .section-padding {
+    @apply py-20 px-6 md:px-12 lg:px-24;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/30 rounded-full hover:bg-primary/50 transition-colors;
+}
